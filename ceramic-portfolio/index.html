@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرض أعمال البورسلين والسيراميك</title>
+<!-- خطوط جوجل وأيقونات Font Awesome -->
+<link href="https://googleapis.com" rel="stylesheet">
+<link rel="stylesheet" href="https://cloudflare.com">
+<style>
+:root { 
+    --gold: #c5a059; 
+    --gold-dark: #9e7a34; 
+    --gold-light: #d8b46c; 
+    --dark: #0f171e; 
+    --card: #16202a; 
+    --text: #f8f5f0; 
+}
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Tajawal', sans-serif; 
+    scroll-behavior: smooth; 
+}
+html, body { 
+    background-color: var(--dark); 
+    color: var(--text); 
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* الشريط العلوي */
+header { 
+    background: rgba(15, 23, 30, 0.95); 
+    backdrop-filter: blur(10px); 
+    padding: 14px 6%; 
+    position: fixed; 
+    width: 100%; 
+    top: 0; 
+    z-index: 1000; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-bottom: 1px solid rgba(197, 160, 89, 0.25); 
+}
+.logo { 
+    font-size: 1.45rem; 
+    font-weight: 800; 
+    color: var(--gold); 
+    text-decoration: none; 
+}
+.logo span { color: #fff; }
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+nav a { 
+    color: #e2e8f0; 
+    text-decoration: none; 
+    font-weight: 700; 
+    font-size: 0.98rem;
+    transition: 0.3s; 
+}
+nav a:hover { color: var(--gold); }
+
+/* زر القائمة للهواتف */
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    color: var(--gold);
+    font-size: 1.4rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* 1. قسم الواجهة الرئيسي */
+.hero-section { 
+    min-height: 100vh; 
+    width: 100%; 
+    background-image: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.42)), url('bg-light.png'); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center; 
+    padding: 110px 20px 50px; 
+    color: #111827; 
+}
+.hero-content { max-width: 680px; width: 100%; }
+.hero-content h1 { 
+    font-size: clamp(1.85rem, 4.5vw, 2.8rem); 
+    font-weight: 800; 
+    margin-bottom: 15px; 
+    color: #111827; 
+    line-height: 1.3;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9); 
+}
+.hero-content p { 
+    font-size: clamp(1rem, 2.2vw, 1.18rem); 
+    font-weight: 700; 
+    line-height: 1.75; 
+    margin-bottom: 28px; 
+    color: #1e293b; 
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85); 
+}
+.cta-btn, .btn { 
+    display: inline-block; 
+    padding: 13px 34px; 
+    background-color: var(--gold); 
+    color: #111827; 
+    text-decoration: none; 
+    font-weight: 800; 
+    border-radius: 6px; 
+    border: 1px solid var(--gold-dark); 
+    cursor: pointer; 
+    font-size: 1rem; 
+    transition: 0.3s ease; 
+}
+.cta-btn:hover, .btn:hover { 
+    background-color: var(--gold-light); 
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 20px rgba(15, 23, 30, 0.2); 
+}
+
+/* الأقسام العامة */
+section { 
+    padding: 80px 6%; 
+    text-align: center; 
+    scroll-margin-top: 65px;
+}
+h2.title { 
+    font-size: clamp(1.65rem, 3.5vw, 2.15rem); 
+    color: var(--gold); 
+    margin-bottom: 10px; 
+}
+p.sub { 
+    color: #94a3b8; 
+    margin-bottom: 35px; 
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    max-width: 650px;
+    margin-inline: auto;
+    line-height: 1.6;
+}
+
+/* 2. القسم الثاني (معرض الأعمال بخلفية بيضاء) */
+#gallery { 
+    min-height: 100vh; 
+    background-color: #ffffff; 
+    color: #111827; 
+    border-top: 2px solid var(--gold); 
+    border-bottom: 1px solid #e2e8f0; 
+}
+#gallery h2.title { color: #111827; }
+#gallery p.sub { color: #475569; }
+
+/* أزرار الفلترة */
+.filters { 
+    display: flex; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    margin-bottom: 35px; 
+}
+.f-btn { 
+    background: #f1f5f9; 
+    color: #1e293b; 
+    border: 1px solid #cbd5e1; 
+    padding: 9px 20px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: 700; 
+    font-size: 0.95rem;
+    transition: 0.3s; 
+}
+.f-btn.active, .f-btn:hover { 
+    background: var(--gold); 
+    color: #111827; 
+    border-color: var(--gold-dark); 
+}
+
+/* شبكة معرض الصور المتجاوبة */
+.grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 22px; 
+    max-width: 1150px; 
+    margin: 0 auto; 
+}
+.item { 
+    position: relative; 
+    border-radius: 10px; 
+    overflow: hidden; 
+    background: #ffffff; 
+    border: 1px solid #e2e8f0; 
+    box-shadow: 0 6px 18px rgba(15, 23, 30, 0.08); 
+    cursor: pointer; 
+    transition: 0.3s; 
+}
+.item:hover { 
+    transform: translateY(-5px); 
+    border-color: var(--gold); 
+    box-shadow: 0 12px 28px rgba(15, 23, 30, 0.16); 
+}
+.item img { 
+    width: 100%; 
+    height: 260px; 
+    object-fit: cover; 
+    display: block; 
+    transition: 0.4s; 
+}
+.item:hover img { transform: scale(1.06); }
+.overlay { 
+    position: absolute; 
+    bottom: 0; 
+    inset-inline: 0; 
+    padding: 18px; 
+    text-align: right; 
+    background: linear-gradient(transparent, rgba(15, 23, 30, 0.94)); 
+}
+.overlay h4 { color: var(--gold-light); font-size: 1.1rem; margin-bottom: 4px; }
+.overlay p { font-size: 0.88rem; color: #f1f5f9; }
+
+/* 3. القسم الثالث (حاسبة الأمتار) */
+#calc { 
+    background-color: #f8fafc; 
+    color: #111827; 
+    border-bottom: 2px solid var(--gold); 
+}
+#calc h2.title { color: #111827; }
+#calc p.sub { color: #475569; }
+.calc-box { 
+    max-width: 480px; 
+    width: 100%;
+    margin: 0 auto; 
+    background: #ffffff; 
+    padding: 28px 22px; 
+    border-radius: 10px; 
+    border: 1px solid #e2e8f0; 
+    box-shadow: 0 8px 24px rgba(15, 23, 30, 0.06); 
+    text-align: right; 
+}
+.calc-box label { display: block; margin-bottom: 6px; font-weight: 700; color: #1e293b; }
+.calc-box input { 
+    width: 100%; 
+    padding: 12px; 
+    margin-bottom: 15px; 
+    border-radius: 6px; 
+    border: 1px solid #cbd5e1; 
+    background: #f8fafc; 
+    color: #111827; 
+    font-size: 1rem; 
+}
+.calc-box input:focus { outline: none; border-color: var(--gold); background: #ffffff; }
+.res { margin-top: 15px; color: #111827; font-weight: 700; text-align: center; font-size: 1.05rem; line-height: 1.6; }
+.res strong { color: var(--gold-dark); }
+
+/* --- تنسيق الصفحتين الإضافيتين بخلفية بيضاء --- */
+#services, #steps {
+    background-color: #ffffff;
+    color: #111827;
+    border-bottom: 2px solid var(--gold);
+}
+#services h2.title, #steps h2.title { color: #111827; }
+#services p.sub, #steps p.sub { color: #475569; }
+
+.white-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+.white-card {
+    background: #ffffff;
+    padding: 28px 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 18px rgba(15, 23, 30, 0.06);
+    text-align: center;
+    transition: 0.3s;
+}
+.white-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 26px rgba(15, 23, 30, 0.12);
+}
+.white-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 16px;
+    background: rgba(197, 160, 89, 0.14);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-dark);
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+.white-card h3 {
+    color: #111827;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+.white-card p {
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+/* قسم التواصل المحدث (بطاقات الفنيين) */
+#contact { background-color: var(--dark); }
+.contact-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); 
+    gap: 22px; 
+    max-width: 850px; 
+    margin: 0 auto; 
+}
+.person-card { 
+    background: var(--card); 
+    padding: 28px 20px; 
+    border-radius: 12px; 
+    border: 1px solid #2d3748; 
+    text-align: center; 
+    transition: 0.3s; 
+}
+.person-card:hover { 
+    border-color: var(--gold); 
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); 
+}
+.person-icon { 
+    width: 58px; 
+    height: 58px; 
+    margin: 0 auto 14px; 
+    background: rgba(197, 160, 89, 0.12); 
+    border: 1px solid rgba(197, 160, 89, 0.4); 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: var(--gold); 
+    font-size: 1.5rem; 
+    font-weight: 800; 
+}
+.person-card h3 { font-size: 1.3rem; color: #ffffff; margin-bottom: 6px; }
+.person-phone { display: block; font-size: 1.15rem; font-weight: 700; color: var(--gold-light); margin-bottom: 20px; direction: ltr; }
+.action-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.action-btns a { 
+    flex: 1; 
+    min-width: 115px;
+    padding: 11px 14px; 
+    border-radius: 8px; 
+    text-decoration: none; 
+    font-weight: 700; 
+    font-size: 0.95rem; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 8px; 
+    transition: 0.3s; 
+}
+.btn-call { background-color: var(--gold); color: #111827; }
+.btn-call:hover { background-color: var(--gold-light); }
+.btn-wa { background-color: #25D366; color: #ffffff; }
+.btn-wa:hover { background-color: #1ebe5d; }
+
+/* نافذة التكبير */
+.modal { 
+    display: none; 
+    position: fixed; 
+    inset: 0; 
+    background: rgba(10, 15, 20, 0.95); 
+    z-index: 2000; 
+    justify-content: center; 
+    align-items: center; 
+    flex-direction: column; 
+    padding: 20px; 
+    text-align: center;
+}
+.modal img { 
+    max-width: 94%; 
+    max-height: 70vh; 
+    border-radius: 8px; 
+    border: 2px solid var(--gold); 
+    object-fit: contain; 
+}
+.close { 
+    position: absolute; 
+    top: 15px; 
+    right: 25px; 
+    font-size: 2.5rem; 
+    color: #fff; 
+    cursor: pointer; 
+    line-height: 1;
+}
+footer { 
+    background: #090e13; 
+    text-align: center; 
+    padding: 20px 15px; 
+    color: #94a3b8; 
+    font-size: 0.92rem;
+    border-top: 1px solid #1e293b; 
+}
+
+/* --- استعلامات الوسائط للتوافق مع الأجهزة اللوحية والهواتف --- */
+@media (max-width: 900px) {
+    header { padding: 12px 5%; }
+    .menu-btn { display: block; }
+    nav { 
+        display: none; 
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background: rgba(15, 23, 30, 0.98);
+        flex-direction: column;
+        padding: 18px 0;
+        gap: 0;
+        border-bottom: 2px solid var(--gold);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    nav.active { display: flex; }
+    nav a {
+        width: 100%;
+        padding: 12px 25px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    nav a:last-child { border-bottom: none; }
+}
+
+@media (max-width: 600px) {
+    section { padding: 60px 5%; }
+    .hero-section { padding: 95px 16px 40px; min-height: 92vh; }
+    .cta-btn, .btn { width: 100%; max-width: 280px; }
+    .grid { grid-template-columns: 1fr; }
+    .item img { height: 230px; }
+    .filters { gap: 8px; }
+    .f-btn { padding: 8px 14px; font-size: 0.88rem; flex: 1 1 calc(50% - 8px); }
+    .white-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .calc-box { padding: 22px 16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="#home" class="logo">فـن <span>البورسلين</span></a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة">
+        <i class="fas fa-bars"></i>
+    </button>
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">الرئيسية</a>
+        <a href="#gallery" onclick="closeMenu()">أعمالنا</a>
+        <a href="#calc" onclick="closeMenu()">حاسبة الأمتار</a>
+        <a href="#services" onclick="closeMenu()">خدماتنا</a>
+        <a href="#steps" onclick="closeMenu()">خطوات العمل</a>
+        <a href="#contact" onclick="closeMenu()">تواصل معنا</a>
+    </nav>
+</header>
+
+<!-- 1. الواجهة الرئيسية -->
+<section class="hero-section" id="home">
+    <div class="hero-content">
+        <h1>فخامة التركيب ودقة التفاصيل</h1>
+        <p>نقدم أرقى حلول تركيب البورسلين والرخام والباركيه بتشطيبات هندسية متقنة تضيف لمسة معمارية فريدة لمساحتك.</p>
+        <a href="#gallery" class="cta-btn">استكشف أعمالنا</a>
+    </div>
+</section>
+
+<!-- 2. معرض الأعمال -->
+<section id="gallery">
+    <h2 class="title">معرض الأعمال المنفذة</h2>
+    <p class="sub">اختر القسم لتصفية الصور، واضغط على أي صورة لتكبيرها ومشاهدة التفاصيل</p>
+
+    <div class="filters">
+        <button class="f-btn active" onclick="filterWork('all', this)">الكل (6)</button>
+        <button class="f-btn" onclick="filterWork('floor', this)">أرضيات وبورسلين</button>
+        <button class="f-btn" onclick="filterWork('kitchen', this)">مطابخ</button>
+        <button class="f-btn" onclick="filterWork('bath', this)">حمامات</button>
+    </div>
+
+    <div class="grid">
+        <!-- الصورة 1: باركيه خشبي -->
+        <div class="item" data-cat="floor" onclick="openModal(this)">
+            <img src="work1.jpg" alt="بورسلين باركيه خشبي">
+            <div class="overlay">
+                <h4>بورسلين باركيه خشبي طبيعي</h4>
+                <p>تركيب متدرج بفواصل دقيقة وميزان ليزر</p>
+            </div>
+        </div>
+
+        <!-- الصورة 2: مطبخ رخامي أبيض -->
+        <div class="item" data-cat="kitchen" onclick="openModal(this)">
+            <img src="work2.jpg" alt="بورسلين مطبخ رخامي">
+            <div class="overlay">
+                <h4>بورسلين مطبخ كلكتا فاخر</h4>
+                <p>تكسية كاملة للجدران والأرضيات بقطع ليزر</p>
+            </div>
+        </div>
+
+        <!-- الصورة 3: ريسبشن أبيض كلكتا -->
+        <div class="item" data-cat="floor" onclick="openModal(this)">
+            <img src="work3.jpg" alt="بورسلين ريسبشن أبيض">
+            <div class="overlay">
+                <h4>بورسلين ريسبشن أبيض كلكتا لامع</h4>
+                <p>تركيب بمادة الغراء وفواصل 1.5 مم مع وزرة مخفية</p>
+            </div>
+        </div>
+
+        <!-- الصورة 4: مطبخ مودرن -->
+        <div class="item" data-cat="kitchen" onclick="openModal(this)">
+            <img src="work4.jpg" alt="تشطيب مطبخ مودرن">
+            <div class="overlay">
+                <h4>تشطيب مطبخ مودرن متكامل</h4>
+                <p>تناغم بورسلين الجدران الرخامي مع أرضيات بيج مطفي</p>
+            </div>
+        </div>
+
+        <!-- الصورة 5: حمام وتجويف جداري -->
+        <div class="item" data-cat="bath" onclick="openModal(this)">
+            <img src="work5.jpg" alt="تشطيب حمام ونيش">
+            <div class="overlay">
+                <h4>تشطيب حمام وتجويف جداري (نيش)</h4>
+                <p>تقفيل زوايا احترافي مع بروفايل استيل ذهبي مقاوم للصدأ</p>
+            </div>
+        </div>
+
+        <!-- الصورة 6: ريسبشن بيج رخامي -->
+        <div class="item" data-cat="floor" onclick="openModal(this)">
+            <img src="work6.jpg" alt="بورسلين ريسبشن بيج">
+            <div class="overlay">
+                <h4>بورسلين ريسبشن بيج رخامي لامع</h4>
+                <p>ألواح كبيرة الحجم بسطح عاكس وتشطيب فندقي راقٍ</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. حاسبة الأمتار -->
+<section id="calc">
+    <h2 class="title">احسب كمية البورسلين والسيراميك</h2>
+    <p class="sub">أدخل أبعاد الغرفة لحساب الأمتار شاملة 10% نسبة الهالك</p>
+    <div class="calc-box">
+        <label>الطول (بالمتر):</label>
+        <input type="number" id="len" placeholder="مثال: 5" step="0.1">
+        <label>العرض (بالمتر):</label>
+        <input type="number" id="wid" placeholder="مثال: 4" step="0.1">
+        <button class="btn" style="width:100%; max-width:none;" onclick="calcArea()">احسب الكمية الآن</button>
+        <div class="res" id="res"></div>
+    </div>
+</section>
+
+<!-- 4. الصفحة الإضافية الأولى (خدماتنا بخلفية بيضاء) -->
+<section id="services">
+    <h2 class="title">خدماتنا ومميزات التنفيذ</h2>
+    <p class="sub">نلتزم بأعلى معايير الدقة الهندسية واستخدام أحدث الأدوات في جميع أعمال التركيب</p>
+    <div class="white-grid">
+        <div class="white-card">
+            <div class="white-icon">1</div>
+            <h3>بورسلين قطع ليزر</h3>
+            <p>تركيب الألواح الكبيرة بمادة الغراء المعتمدة وفواصل موحدة 1.5 مم تمنحك سطحاً انسيابياً.</p>
+        </div>
+        <div class="white-card">
+            <div class="white-icon">2</div>
+            <h3>شطف زوايا 45 درجة</h3>
+            <p>تقفيل الأركان والتجاويف الجدارية (النيش) بدقة متناهية مع تركيب شرائح الاستانلس.</p>
+        </div>
+        <div class="white-card">
+            <div class="white-icon">3</div>
+            <h3>ضبط بميزان الليزر</h3>
+            <p>ضبط الميول والمناسيب بالكامل بأجهزة الليزر لضمان استواء الأرضيات وتصريف المياه.</p>
+        </div>
+        <div class="white-card">
+            <div class="white-icon">4</div>
+            <h3>سيراميك وباركيه خشبي</h3>
+            <p>تنفيذ كافة أشكال السيراميك والباركيه المتدرج للمطابخ والحمامات والريسبشن بإتقان.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 5. الصفحة الإضافية الثانية (خطوات العمل بخلفية بيضاء) -->
+<section id="steps">
+    <h2 class="title">خطوات العمل لدينا</h2>
+    <p class="sub">نظام عمل واضح ومنظم من أول معاينة وحتى التسليم النهائي</p>
+    <div class="white-grid">
+        <div class="white-card">
+            <div class="white-icon">1</div>
+            <h3>المعاينة ورفع المقاسات</h3>
+            <p>زيارة الموقع وحساب الكميات المطلوبة من البورسلين ومواد اللصق بدقة دون هدر.</p>
+        </div>
+        <div class="white-card">
+            <div class="white-icon">2</div>
+            <h3>تجهيز السطح والليزر</h3>
+            <p>تنظيف الأرضيات والجدران وضبط الشرب والمناسيب بالليزر لضمان استواء تام.</p>
+        </div>
+        <div class="white-card">
+            <div class="white-icon">3</div>
+            <h3>التركيب والكلبسات</h3>
+            <p>استخدام كلبسات التسوية ومواد الغراء المخصصة لمنع التطبيل أو أي فروق في الارتفاع.</p>
+        </div>
+        <div class="white-card">
+            <div class="white-icon">4</div>
+            <h3>السقية والتسليم</h3>
+            <p>تعبئة الفواصل بمواد مقاومة للرطوبة والبكتيريا وتسليم المكان نظيفاً وجاهزاً.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 6. قسم التواصل -->
+<section id="contact">
+    <h2 class="title">تواصل للمعاينة والاستفسار</h2>
+    <p class="sub">تواصل مباشرة مع فريق العمل المتخصص لتنفيذ كافة أعمال التشطيبات بأعلى دقة</p>
+    <div class="contact-grid">
+        <!-- بطاقة معلم سعد معوض -->
+        <div class="person-card">
+            <div class="person-icon">1</div>
+            <h3>معلم سعد معوض</h3>
+            <span class="person-phone">01019702062</span>
+            <div class="action-btns">
+                <a href="tel:01019702062" class="btn-call">
+                    <i class="fas fa-phone-alt"></i> اتصال
+                </a>
+                <a href="https://wa.me" target="_blank" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i> واتساب
+                </a>
+            </div>
+        </div>
+
+        <!-- بطاقة معلم أحمد خضر -->
+        <div class="person-card">
+            <div class="person-icon">2</div>
+            <h3>معلم أحمد خضر</h3>
+            <span class="person-phone">01026673454</span>
+            <div class="action-btns">
+                <a href="tel:01026673454" class="btn-call">
+                    <i class="fas fa-phone-alt"></i> اتصال
+                </a>
+                <a href="https://wa.me" target="_blank" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i> واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>جميع الحقوق محفوظة © 2026 - معرض أعمال البورسلين والسيراميك</footer>
+
+<!-- نافذة تكبير الصور -->
+<div class="modal" id="modal" onclick="if(event.target===this)this.style.display='none'">
+<!-- 6. قسم التواصل -->
+<section id="contact">
+    <h2 class="title">تواصل للمعاينة والاستفسار</h2>
+    <p class="sub">تواصل مباشرة مع فريق العمل المتخصص لتنفيذ كافة أعمال التشطيبات بأعلى دقة</p>
+    <div class="contact-grid">
+        <!-- بطاقة معلم سعد معوض -->
+        <div class="person-card">
+            <div class="person-icon">1</div>
+            <h3>معلم سعد معوض</h3>
+            <span class="person-phone">01019702062</span>
+            <div class="action-btns">
+                <a href="tel:01019702062" class="btn-call">
+                    <i class="fas fa-phone-alt"></i> اتصال
+                </a>
+                <a href="https://wa.me" target="_blank" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i> واتساب
+                </a>
+            </div>
+        </div>
+
+        <!-- بطاقة معلم أحمد خضر -->
+        <div class="person-card">
+            <div class="person-icon">2</div>
+            <h3>معلم أحمد خضر</h3>
+            <span class="person-phone">01026673454</span>
+            <div class="action-btns">
+                <a href="tel:01026673454" class="btn-call">
+                    <i class="fas fa-phone-alt"></i> اتصال
+                </a>
+                <a href="https://wa.me" target="_blank" class="btn-wa">
+                    <i class="fab fa-whatsapp"></i> واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>جميع الحقوق محفوظة © 2026 - معرض أعمال البورسلين والسيراميك</footer>
+
+<!-- نافذة تكبير الصور -->
+<div class="modal" id="modal" onclick="if(event.target===this)this.style.display='none'">
+    <span class="close" onclick="document.getElementById('modal').style.display='none'">&times;</span>
+    <img id="mImg" src="" alt="">
+    <h3 id="mTitle" style="color:var(--gold);margin-top:12px"></h3>
+    <p id="mDesc" style="color:#e2e8f0;margin-top:6px"></p>
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById('navbar').classList.toggle('active');
+}
+
+function closeMenu() {
+    document.getElementById('navbar').classList.remove('active');
+}
+
+function filterWork(cat, btn) {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.item').forEach(el => {
+        el.style.display = (cat === 'all' || el.dataset.cat === cat) ? 'block' : 'none';
+    });
+}
+
+function openModal(el) {
+    const img = el.querySelector('img').src;
+    const title = el.querySelector('h4').innerText;
+    const desc = el.querySelector('p').innerText;
+    document.getElementById('mImg').src = img;
+    document.getElementById('mTitle').innerText = title;
+    document.getElementById('mDesc').innerText = desc;
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function calcArea() {
+    const len = parseFloat(document.getElementById('len').value);
+    const wid = parseFloat(document.getElementById('wid').value);
+    const resDiv = document.getElementById('res');
+    if (!len || !wid || len <= 0 || wid <= 0) {
+        resDiv.innerHTML = '⚠️ يرجى إدخال الطول والعرض بشكل صحيح';
+        return;
+    }
+    const netArea = len * wid;
+    const totalArea = netArea * 1.10;
+    resDiv.innerHTML = `المساحة الصافية: ${netArea.toFixed(2)} م² <br> الكمية المطلوبة (شاملة 10% هالك): <strong>${totalArea.toFixed(2)} م²</strong>`;
+}
+</script>
+
+</body>
+</html>
+
+
